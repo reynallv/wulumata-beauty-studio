@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-porcelain: #fff1f5;
+  --color-ivory: #fff9fb;
+  --color-bone: #fde4ec;
+  --color-ink: #24131b;
+  --color-ink-soft: #6b4e5b;
+  --color-obsidian: #1b1016;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --mode-accent: #d6336c;
+  --mode-accent-soft: rgba(214, 51, 108, 0.14);
+  --mode-wash-start: #fff6f9;
+  --mode-wash-end: #ffe0ec;
+  --hairline: rgba(36, 19, 27, 0.12);
+  --surface-card: #fff9fb;
+  --surface-elevated: #fff1f5;
+  --surface-pill: rgba(255, 249, 251, 0.9);
+  --fg-main: #24131b;
+  --fg-muted: #6b4e5b;
+}
+
+html[data-theme="dark"] {
+  background-color: #100f13;
+  --surface-card: #19181f;
+  --surface-elevated: #23212b;
+  --surface-pill: rgba(25, 24, 31, 0.88);
+  --fg-main: #f4efe8;
+  --fg-muted: #b5aeb0;
+}
+
+html[data-theme="dark"] body {
+  background-color: #100f13;
+  color: #f4efe8;
+}
+
+html[data-theme="dark"] .mode-stage-bg {
+  background: radial-gradient(80% 90% at 35% 35%, #1d1b24 0%, #111015 55%, #0c0b0f 100%);
+}
+
+html[data-theme="dark"] .mode-stage-spot {
+  background: radial-gradient(42% 60% at 54% 46%, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+}
+
+html[data-theme="dark"] .bg-ivory,
+html[data-theme="dark"] .bg-ivory\/95,
+html[data-theme="dark"] .bg-ivory\/85,
+html[data-theme="dark"] .bg-ivory\/80 {
+  background-color: #19181f !important;
+}
+
+html[data-theme="dark"] .bg-porcelain {
+  background-color: #111015 !important;
+}
+
+html[data-theme="dark"] .text-ink {
+  color: #f4efe8 !important;
+}
+
+html[data-theme="dark"] .text-ink-soft {
+  color: #b5aeb0 !important;
+}
+
+html[data-theme="dark"] .spec-dd {
+  color: #f4efe8;
+}
+
+html[data-theme="dark"] .spec-dt {
+  color: #a69fa2;
+}
+
+html[data-theme="dark"] .msw-btn b {
+  color: #f4efe8;
+}
+
+html {
+  box-sizing: border-box;
+  overflow-x: clip;
+  background-color: #faefe9;
+}
+
+body {
+  margin: 0;
+  color: #141214;
+  font-family: var(--font-display);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Multi-layer radial studio lighting stage (exact mode.calmtechpro.com recipe) */
+.mode-stage-bg {
+  background: radial-gradient(
+    80% 90% at 35% 35%,
+    var(--mode-wash-start) 0%,
+    #fff1f5 55%,
+    #fce2eb 100%
+  );
+  transition: background 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mode-stage-spot {
+  background: radial-gradient(
+    42% 60% at 54% 46%,
+    #fffefc 0%,
+    #f9f2ed 50%,
+    transparent 100%
+  );
+}
+
+.mode-stage-vig {
+  background: radial-gradient(
+    75% 85% at 54% 46%,
+    rgba(70, 48, 40, 0) 45%,
+    rgba(70, 48, 40, 0.14) 100%
+  );
+}
+
+.mode-accent-bg {
+  background-color: var(--mode-accent);
+  transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mode-accent-text {
+  color: var(--mode-accent);
+  transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Iconic Tactile Hardware Mode Switcher (.msw from mode.calmtechpro.com) */
+.msw {
+  --w: 72px;
+  --h: 36px;
+  --k: 26px;
+  position: relative;
+  display: inline-flex;
+  height: var(--h);
+  border-radius: 99px;
+  background: #17161c;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), 0 8px 22px rgba(20, 14, 10, 0.2);
+}
+
+.msw-btn {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 99px;
+}
+
+.msw-btn i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px;
+  border-radius: 50%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.3s;
+}
+
+.msw-btn:hover i {
+  transform: scale(1.45);
+}
+
+.msw-btn[aria-checked="true"] i {
+  opacity: 0;
+}
+
+.msw-btn b {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  translate: -50% 0;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #141214;
+  opacity: 0.55;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+
+.msw-btn:hover b {
+  opacity: 0.85;
+}
+
+.msw-btn[aria-checked="true"] b {
+  opacity: 1;
+  font-weight: 800;
+}
+
+.msw-knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  pointer-events: none;
+  transform: translateX(calc(var(--w) * var(--at, 0)));
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.msw-knob::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--k);
+  height: var(--k);
+  margin: calc(var(--k) / -2);
+  border-radius: 50%;
+  background: #eee8dc;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Floating white pill hotspots (.hs from mode.calmtechpro.com) */
+.hs-pill {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #141214;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(10, 20, 80, 0.22);
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s, color 0.25s;
+}
+
+.hs-pill:hover,
+.hs-pill[data-active="true"] {
+  background: #141214;
+  color: #fbf8f3;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+/* Specs typography (exact #specs2 cadence) */
+.spec-dt {
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #6b6563;
+}
+
+.spec-dd {
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: clamp(22px, 2.1vw, 34px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #141214;
+}
+
+/* Chapter eyebrow */
+.ch-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mode-accent);
+}
+
+h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.03em; }
+body { font-family: "DM Sans", system-ui, sans-serif; }
