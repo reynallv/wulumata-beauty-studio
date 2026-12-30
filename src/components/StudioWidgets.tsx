@@ -878,14 +878,44 @@ export function ModernNavbar({
   }, []);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div
-        className={`pointer-events-auto relative mx-auto max-w-[1400px] overflow-hidden rounded-full border transition-all duration-300 ${
-          scrolled
-            ? "border-current/15 bg-[var(--surface-card)]/92 shadow-[0_14px_38px_-14px_rgba(0,0,0,0.28)] backdrop-blur-xl"
-            : "border-current/12 bg-[var(--surface-card)]/80 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.14)] backdrop-blur-lg"
-        }`}
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      {/* CODEGORITMA.ID CLICKABLE DEMO WATERMARK HEADER RIBBON */}
+      <a
+        href="https://codegoritma.id"
+        target="_blank"
+        rel="noreferrer"
+        className="pointer-events-auto group flex w-full items-center justify-center gap-2 border-b border-white/10 bg-[#0D0C11]/92 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur-md transition-colors hover:bg-[#15131C]"
       >
+        <span
+          className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full"
+          style={{ backgroundColor: accent }}
+        />
+        <span className="truncate">
+          {lang === "id"
+            ? "Website demo ini dibuat oleh "
+            : "This demo website is crafted by "}
+          <strong className="font-bold text-white underline decoration-white/40 underline-offset-2 group-hover:decoration-white">
+            codegoritma.id
+          </strong>
+        </span>
+        <span
+          className="hidden items-center gap-0.5 rounded-full px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-white sm:inline-flex"
+          style={{ backgroundColor: accent }}
+        >
+          <span>{lang === "id" ? "Kunjungi" : "Visit"}</span>
+          <ArrowUpRight className="h-2.5 w-2.5" />
+        </span>
+        <ArrowUpRight className="h-3 w-3 shrink-0 text-white/75 sm:hidden" />
+      </a>
+
+      <div className="px-3 pt-2 sm:px-6 sm:pt-2.5">
+        <div
+          className={`pointer-events-auto relative mx-auto max-w-[1400px] overflow-hidden rounded-full border transition-all duration-300 ${
+            scrolled
+              ? "border-current/15 bg-[var(--surface-card)]/92 shadow-[0_14px_38px_-14px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+              : "border-current/12 bg-[var(--surface-card)]/80 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.14)] backdrop-blur-lg"
+          }`}
+        >
         <div className="flex h-14 items-center justify-between gap-2 px-3.5 sm:h-16 sm:px-5">
           {/* Clean Typographic Brand Wordmark (no placeholder logo or sub-label) */}
           <a
@@ -986,6 +1016,7 @@ export function ModernNavbar({
             />
           </div>
         )}
+        </div>
       </div>
     </header>
   );
