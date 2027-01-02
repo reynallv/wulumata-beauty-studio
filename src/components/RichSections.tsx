@@ -553,7 +553,6 @@ export function RichSections({
   const [activeCat, setActiveCat] = useState<string>("Semua");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedBundle, setSelectedBundle] = useState<string[]>([]);
-  const [showProposalPill, setShowProposalPill] = useState(true);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   const preset = useMemo(() => getBusinessPreset(businessName), [businessName]);
@@ -1051,34 +1050,6 @@ export function RichSections({
           </div>
         </div>
       </section>
-
-      {/* 7. EXCLUSIVE CODEGORITMA PROPOSAL BANNER (Desktop bottom-left pill; never overlaps mobile AI orb) */}
-      {showProposalPill && (
-        <div className="fixed bottom-5 left-5 z-[55] hidden max-w-md items-center gap-3 rounded-full border border-current/15 bg-[var(--surface-card)]/95 py-2 pr-2.5 pl-4 text-xs text-[var(--fg-main)] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:flex">
-          <span className="h-2 w-2 shrink-0 animate-pulse rounded-full" style={{ backgroundColor: accent }} />
-          <span className="truncate font-medium">
-            Preview khusus <strong>{businessName}</strong> oleh Codegoritma
-          </span>
-          <a
-            href="https://codegoritma.id"
-            target="_blank"
-            rel="noreferrer"
-            style={{ backgroundColor: accent }}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 font-bold text-white transition-transform hover:scale-[1.03]"
-          >
-            <span>Pakai Web Ini</span>
-            <ArrowUpRight className="h-3 w-3" />
-          </a>
-          <button
-            type="button"
-            onClick={() => setShowProposalPill(false)}
-            aria-label="Tutup banner preview"
-            className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[var(--fg-muted)] hover:bg-current/10 cursor-pointer"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      )}
     </div>
   );
 }

@@ -78,6 +78,24 @@ export interface ModernFooterProps {
 }
 
 const ID_TO_EN_PHRASES: [RegExp, string][] = [
+  // RichSections Live Status, Before-After, Bundle Estimator & Sentiment Wall
+  [/Sedang Buka ·/gi, "Open Now ·"],
+  [/Booking WA 24 Jam ·/gi, "24/7 WhatsApp Booking ·"],
+  [/Mengapa Pelanggan Memilih /gi, "Why Clients Choose "],
+  [/Lihat Ulasan Asli di Google Maps/gi, "View Verified Google Maps Reviews"],
+  [/Ringkasan Ulasan Lokal/gi, "Verified Local Review Summary"],
+  [/Lanjut Booking Paket/gi, "Proceed to Bundle Booking"],
+  [/Tambah Paket/gi, "Add to Bundle"],
+  [/Di Paket/gi, "In Bundle"],
+  [/\+ Paket/gi, "+ Bundle"],
+  [/Layanan Dipilih/gi, "Services Selected"],
+  [/Total Estimasi:/gi, "Estimated Total:"],
+  [/Geser cepat:/gi, "Quick compare:"],
+  [/WhatsApp Resmi/gi, "Official WhatsApp"],
+  [/pada beberapa layanan sekaligus untuk menghitung total estimasi waktu kunjungan Anda\./gi, "on multiple services to calculate your estimated total visit duration."],
+  [/\b(\d+(?:–\d+)?)\s*mnt\b/gi, "$1 min"],
+  [/\b(\d+(?:\.\d+)?)\s*jam\b/gi, "$1 hr"],
+  [/\b(\d+)\s*menit\b/gi, "$1 min"],
   // Common UI, Headings, Navigation & CTAs
   [/Rincian Layanan & Estimasi Durasi/gi, "Service Menu & Estimated Duration"],
   [/Tanyakan harga & promo terbaru/gi, "Ask for latest price & promo"],
@@ -922,7 +940,8 @@ export function ModernNavbar({
             href="#top"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              window.dispatchEvent(new CustomEvent("lenis-scroll-to", { detail: 0 }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className="text-lg font-extrabold leading-none tracking-[-0.045em] text-[var(--fg-main)] transition-opacity hover:opacity-80 sm:text-xl"
           >
@@ -1131,7 +1150,8 @@ export function ModernFooter({
                   type="button"
                   onClick={() => {
                     onSelectMode(m.id);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    window.dispatchEvent(new CustomEvent("lenis-scroll-to", { detail: 0 }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                   className="group flex items-center justify-between rounded-xl border border-white/8 bg-white/[0.03] px-3.5 py-2 text-left text-xs transition-all hover:border-white/25 hover:bg-white/[0.07] cursor-pointer"
                 >

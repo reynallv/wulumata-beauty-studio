@@ -69,6 +69,7 @@ export function WulumataExperience() {
 
   const handleSelectMode = (nextId: StudioModeId) => {
     setModeId(nextId);
+    window.dispatchEvent(new CustomEvent("lenis-scroll-to", { detail: 0 }));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -789,7 +790,8 @@ export function WulumataExperience() {
                   type="button"
                   onClick={() => {
                     setModeId(m.id);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    window.dispatchEvent(new CustomEvent("lenis-scroll-to", { detail: 0 }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                   className={`group flex flex-col overflow-hidden rounded-2xl border text-left transition-all cursor-pointer ${
                     isCurrent
