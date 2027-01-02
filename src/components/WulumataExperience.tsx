@@ -273,7 +273,7 @@ export function WulumataExperience() {
     mode.options.find((o) => o.id === selectedOptionId) ?? mode.options[0];
 
   const whatsappBookingUrl = useMemo(() => {
-    const msg = `Halo Wulumata Beauty Studio, saya ingin reservasi ${mode.modeName} — ${selectedOption.label} (${selectedOption.duration}). Jadwal pilihan: ${preferredDay}, ${preferredTime}.`;
+    const msg = `Halo Wulumata Beauty Studio, saya ingin reservasi ${mode.modeName}, ${selectedOption.label} (${selectedOption.duration}). Jadwal pilihan: ${preferredDay}, ${preferredTime}.`;
     return `${STUDIO_INFO.whatsappHref}?text=${encodeURIComponent(msg)}`;
   }, [mode.modeName, selectedOption, preferredDay, preferredTime]);
 
@@ -499,7 +499,7 @@ export function WulumataExperience() {
             ref={ch1Ref}
             className="absolute inset-x-5 top-20 z-30 lg:inset-x-auto lg:left-[clamp(24px,5.6vw,94px)] lg:top-[clamp(112px,16vh,170px)] lg:w-[min(45vw,640px)]"
           >
-            {/* Hardware Mode Switcher (.msw) on Desktop — Mobile uses top Switch Mode pill + Bottom Sheet */}
+            {/* Hardware Mode Switcher (.msw) on Desktop, Mobile uses top Switch Mode pill + Bottom Sheet */}
             <div className="mb-12 hidden lg:block">
               <div
                 className="msw"
@@ -912,10 +912,10 @@ export function WulumataExperience() {
               />
             </div>
 
-            {/* Embedded Google Maps — The Hive Uptown, Lippo Cikarang */}
+            {/* Embedded Google Maps, The Hive Uptown, Lippo Cikarang */}
             <div className="overflow-hidden rounded-3xl border border-ivory/25 bg-obsidian">
               <iframe
-                title="Peta Lokasi Wulumata Beauty Studio — The Hive Uptown, Lippo Cikarang"
+                title="Peta Lokasi Wulumata Beauty Studio, The Hive Uptown, Lippo Cikarang"
                 src="https://maps.google.com/maps?q=Wulumata+Beauty+Studio+The+Hive+Uptown+Lippo+Cikarang&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -992,8 +992,8 @@ export function WulumataExperience() {
                 : `To reserve a slot, pick your treatment in Chapter 05 or message us on WhatsApp at ${STUDIO_INFO.whatsappDisplay} (IG @wulumata).`;
             }
             return l === "id"
-              ? `Kami spesialis Eyelash Extension (Classic, Wispy, Volume), Brow Lamination, Japanese Gel Nail Art, dan Keratin Lash Lift — rating 5.0 dari 470 ulasan Google di Lippo Cikarang.`
-              : `We specialize in Eyelash Extensions (Classic, Wispy, Volume), Brow Lamination, Japanese Gel Nail Art, and Keratin Lash Lift — rated 5.0 across 470 Google reviews in Lippo Cikarang.`;
+              ? `Kami spesialis Eyelash Extension (Classic, Wispy, Volume), Brow Lamination, Japanese Gel Nail Art, dan Keratin Lash Lift, rating 5.0 dari 470 ulasan Google di Lippo Cikarang.`
+              : `We specialize in Eyelash Extensions (Classic, Wispy, Volume), Brow Lamination, Japanese Gel Nail Art, and Keratin Lash Lift, rated 5.0 across 470 Google reviews in Lippo Cikarang.`;
           },
         }}
       />

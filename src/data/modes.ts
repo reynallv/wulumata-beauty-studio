@@ -62,7 +62,7 @@ export const STUDIO_MODES: StudioMode[] = [
     modeName: "Lash Mode",
     tagline: "Featherlight lift. Zero heaviness.",
     heroSummary:
-      "Eyelash extension presisi dengan mapping bentuk mata personal — dari Classic natural hingga Wispy & Russian Volume yang ringan sepanjang hari.",
+      "Eyelash extension presisi dengan mapping bentuk mata personal, dari Classic natural hingga Wispy & Russian Volume yang ringan sepanjang hari.",
     accent: "#D6336C",
     accentSoft: "rgba(214, 51, 108, 0.14)",
     washStart: "#FFF6F9",
@@ -76,7 +76,7 @@ export const STUDIO_MODES: StudioMode[] = [
       finish: "Featherlight Matte Silk / Wispy",
       careNote: "Bebas uap air & minyak 24 jam pertama",
     },
-    sensoryLine: "Dirancang mengikuti lengkung alami bulu mata Anda — nyaman tanpa rasa menusuk.",
+    sensoryLine: "Dirancang mengikuti lengkung alami bulu mata Anda, nyaman tanpa rasa menusuk.",
     sensoryNotes: [
       { label: "Ultra-Light Fiber", desc: "Serat halus 0.05–0.07mm yang tidak membebani akar bulu mata asli." },
       { label: "Isolated Precision", desc: "Setiap helai dipasang terpisah agar pertumbuhan bulu mata tetap sehat." },
@@ -118,7 +118,7 @@ export const STUDIO_MODES: StudioMode[] = [
     modeName: "Brow Mode",
     tagline: "Structured frame. Effortless symmetry.",
     heroSummary:
-      "Perawatan alis arsitektural — mulai dari Brow Bomber, Lamination, hingga shaping dan tinting yang merapikan arah rambut alis tanpa kesan kaku.",
+      "Perawatan alis arsitektural, mulai dari Brow Bomber, Lamination, hingga shaping dan tinting yang merapikan arah rambut alis tanpa kesan kaku.",
     accent: "#B54572",
     accentSoft: "rgba(181, 69, 114, 0.14)",
     washStart: "#FFF6F9",
@@ -174,7 +174,7 @@ export const STUDIO_MODES: StudioMode[] = [
     modeName: "Nail Mode",
     tagline: "Clean cuticles. Sculptural gloss.",
     heroSummary:
-      "Manicure, pedicure, dan nail art presisi bergaya minimalis hingga Japanese gel — fokus pada kutikula bersih, lapisan tipis kuat, dan kilau tahan lama.",
+      "Manicure, pedicure, dan nail art presisi bergaya minimalis hingga Japanese gel, fokus pada kutikula bersih, lapisan tipis kuat, dan kilau tahan lama.",
     accent: "#E85D75",
     accentSoft: "rgba(232, 93, 117, 0.14)",
     washStart: "#FFF6F9",
@@ -230,7 +230,7 @@ export const STUDIO_MODES: StudioMode[] = [
     modeName: "Glow Mode",
     tagline: "Your own features, awakened.",
     heroSummary:
-      "Kombinasi perawatan cepat tanpa ekstensi — Keratin Lash Lift, Brow Lift, dan express nail care untuk Anda yang menyukai tampilan bersih siap jalan.",
+      "Kombinasi perawatan cepat tanpa ekstensi, Keratin Lash Lift, Brow Lift, dan express nail care untuk Anda yang menyukai tampilan bersih siap jalan.",
     accent: "#C04B8C",
     accentSoft: "rgba(192, 75, 140, 0.14)",
     washStart: "#FFF6F9",
@@ -244,7 +244,7 @@ export const STUDIO_MODES: StudioMode[] = [
       finish: "Zero-Maintenance Natural Glow",
       careNote: "Cocok untuk jadwal padat & travel",
     },
-    sensoryLine: "Satu sesi tenang di The Hive Uptown — keluar studio dengan tampilan segar tanpa makeup tebal.",
+    sensoryLine: "Satu sesi tenang di The Hive Uptown, keluar studio dengan tampilan segar tanpa makeup tebal.",
     sensoryNotes: [
       { label: "Own-Lash Lift", desc: "Melentikkan bulu mata asli dari pangkal dengan nutrisi keratin." },
       { label: "Calm Studio Pace", desc: "Suasana studio tenang dan bersih di The Hive Uptown, Lippo Cikarang." },

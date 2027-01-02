@@ -712,7 +712,7 @@ export function useThemeAndLang() {
   };
 }
 
-/** Animated SVG AI Mascot (expressive geometric bot with blinking eyes + orbiting halo) */
+/** Refined Architectural Concierge Emblem (natural, minimal, non-slop) */
 export function AiMascotAvatar({
   accent,
   size = 44,
@@ -726,81 +726,32 @@ export function AiMascotAvatar({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 64 64"
+      viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={animated ? "ai-mascot-bob shrink-0" : "shrink-0"}
+      className={animated ? "concierge-breathe shrink-0" : "shrink-0"}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="mascotBody" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
-          <stop offset="100%" stopColor="#EAECEF" stopOpacity="0.92" />
-        </linearGradient>
-        <linearGradient id="mascotVisor" x1="16" y1="22" x2="48" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#14161A" />
-          <stop offset="100%" stopColor="#262A33" />
-        </linearGradient>
-      </defs>
-
-      {/* Outer subtle orbit ring */}
       <circle
-        cx="32"
-        cy="32"
-        r="29"
-        stroke={accent}
-        strokeOpacity="0.32"
-        strokeWidth="1.5"
-        strokeDasharray="6 5"
-        className={animated ? "ai-mascot-spin" : undefined}
-        style={{ transformOrigin: "32px 32px" }}
-      />
-
-      {/* Antenna glow */}
-      <line x1="32" y1="12" x2="32" y2="17" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="32" cy="10" r="3.5" fill={accent} />
-
-      {/* Ears */}
-      <rect x="9" y="27" width="5" height="12" rx="2.5" fill={accent} />
-      <rect x="50" y="27" width="5" height="12" rx="2.5" fill={accent} />
-
-      {/* Head shell */}
-      <rect
-        x="13"
-        y="16"
-        width="38"
-        height="34"
-        rx="14"
-        fill="url(#mascotBody)"
-        stroke={accent}
-        strokeWidth="2"
-      />
-
-      {/* Dark glass visor */}
-      <rect x="18" y="23" width="28" height="18" rx="9" fill="url(#mascotVisor)" />
-
-      {/* Blinking glowing eyes */}
-      <g className={animated ? "ai-mascot-blink" : undefined} style={{ transformOrigin: "32px 32px" }}>
-        <rect x="23" y="29" width="5.5" height="6.5" rx="2.75" fill={accent} />
-        <rect x="35.5" y="29" width="5.5" height="6.5" rx="2.75" fill={accent} />
-        <circle cx="24.8" cy="30.8" r="1.1" fill="#FFFFFF" />
-        <circle cx="37.3" cy="30.8" r="1.1" fill="#FFFFFF" />
-      </g>
-
-      {/* Friendly smile arc */}
-      <path
-        d="M28.5 37.5C29.8 38.8 34.2 38.8 35.5 37.5"
-        stroke="#FFFFFF"
-        strokeOpacity="0.85"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-
-      {/* Floating sparkle star */}
-      <path
-        d="M52 13L53.2 16.2L56.4 17.4L53.2 18.6L52 21.8L50.8 18.6L47.6 17.4L50.8 16.2L52 13Z"
+        cx="24"
+        cy="24"
+        r="21"
         fill={accent}
+        fillOpacity="0.12"
+        stroke={accent}
+        strokeOpacity="0.34"
+        strokeWidth="1.25"
       />
+      <path
+        d="M15.5 22.5C15.5 17.8056 19.3056 14 24 14C28.6944 14 32.5 17.8056 32.5 22.5C32.5 27.1944 28.6944 31 24 31H18.5L14.5 34V27.6C15.14 26.12 15.5 24.36 15.5 22.5Z"
+        stroke={accent}
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="20.2" cy="22.5" r="1.25" fill={accent} />
+      <circle cx="24" cy="22.5" r="1.25" fill={accent} />
+      <circle cx="27.8" cy="22.5" r="1.25" fill={accent} />
     </svg>
   );
 }
@@ -1548,10 +1499,11 @@ export function DummyChatbot({
   return (
     <>
       <style>{`
-        @keyframes aiMascotBob {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-3.5px) rotate(-2deg); }
+        @keyframes conciergeBreathe {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.035); }
         }
+        .concierge-breathe { animation: conciergeBreathe 4.2s ease-in-out infinite; }
         @keyframes aiMascotSpin {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
@@ -1561,10 +1513,8 @@ export function DummyChatbot({
           46%, 96% { transform: scaleY(0.12); }
         }
         @keyframes aiTeaserBrutalIn {
-          0% { opacity: 0; transform: translate3d(28px, 18px, 0) scale(0.72) skewX(-6deg); filter: blur(6px); }
-          55% { opacity: 1; transform: translate3d(-4px, -3px, 0) scale(1.04) skewX(1.5deg); filter: blur(0px); }
-          78% { transform: translate3d(2px, 1px, 0) scale(0.99) skewX(-0.5deg); }
-          100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) skewX(0deg); }
+          0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+          100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
         @keyframes aiTeaserCountdown {
           from { transform: scaleX(1); }
@@ -1578,7 +1528,7 @@ export function DummyChatbot({
         .ai-mascot-bob { animation: aiMascotBob 3.2s ease-in-out infinite; }
         .ai-mascot-spin { animation: aiMascotSpin 14s linear infinite; }
         .ai-mascot-blink { animation: aiMascotBlink 4.8s ease-in-out infinite; }
-        .ai-teaser-enter { animation: aiTeaserBrutalIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .ai-teaser-enter { animation: aiTeaserBrutalIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .ai-teaser-bar { animation: aiTeaserCountdown 5.2s linear forwards; transform-origin: left center; }
         .ai-pulse-ring { animation: aiPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
       `}</style>
@@ -1599,21 +1549,18 @@ export function DummyChatbot({
                 }}
                 className="flex flex-1 items-start gap-2.5 text-left cursor-pointer"
               >
-                <span
-                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
-                  style={{ backgroundColor: config.accent }}
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
+                <span className="mt-0.5 shrink-0">
+                  <AiMascotAvatar accent={config.accent} size={32} animated={false} />
                 </span>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                     <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em]" style={{ color: config.accent }}>
-                      {lang === "id" ? "AI Concierge Aktif" : "AI Concierge Live"}
+                      {lang === "id" ? "Layanan Concierge" : "Concierge Desk"}
                     </span>
                   </div>
                   <p className="mt-0.5 text-[13px] font-extrabold leading-snug text-[var(--fg-main)]">
-                    {lang === "id" ? "Ingin konsultasi dengan AI?" : "Want to consult with AI?"}
+                    {lang === "id" ? "Butuh rekomendasi cepat?" : "Need a quick recommendation?"}
                   </p>
                   <p className="mt-0.5 text-[11px] leading-snug text-[var(--fg-muted)]">
                     {lang === "id"
@@ -1679,14 +1626,14 @@ export function DummyChatbot({
             <div className="text-xs font-extrabold leading-tight">
               {open
                 ? lang === "id"
-                  ? "Tutup AI"
-                  : "Close AI"
+                  ? "Tutup"
+                  : "Close"
                 : lang === "id"
-                ? "Konsultasi AI"
-                : "Ask AI"}
+                ? "Concierge"
+                : "Concierge"}
             </div>
             <div className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em]" style={{ color: config.accent }}>
-              {lang === "id" ? "Online · Instan" : "Online · Instant"}
+              {lang === "id" ? "Tanya Cepat" : "Quick Assist"}
             </div>
           </div>
         </button>
@@ -1708,7 +1655,7 @@ export function DummyChatbot({
                 <div className="text-sm font-extrabold">{config.studioName}</div>
                 <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />
-                  <span>{lang === "id" ? "AI Assistant · Demo" : "AI Assistant · Demo"}</span>
+                  <span>{lang === "id" ? "Concierge · Quick Guide" : "Concierge · Quick Guide"}</span>
                 </div>
               </div>
             </div>
