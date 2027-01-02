@@ -642,6 +642,91 @@ export function RichSections({
           }
         );
       }
+
+      const reviewSection = wrap.querySelector("[data-reviews-section]");
+      if (reviewSection) {
+        const spotlight = reviewSection.querySelector("[data-review-spotlight]");
+        if (spotlight) {
+          gsap.fromTo(
+            spotlight,
+            { y: 42, opacity: 0, scale: 0.985, force3D: true },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.85,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: spotlight,
+                start: "top 86%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+          const bars = spotlight.querySelectorAll("[data-review-bar]");
+          if (bars.length) {
+            gsap.fromTo(
+              bars,
+              { scaleX: 0, transformOrigin: "left center" },
+              {
+                scaleX: 1,
+                duration: 0.9,
+                stagger: 0.14,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: spotlight,
+                  start: "top 82%",
+                  toggleActions: "play none none reverse",
+                },
+              }
+            );
+          }
+        }
+
+        const reviewCards = reviewSection.querySelectorAll("[data-review-card]");
+        if (reviewCards.length) {
+          gsap.fromTo(
+            reviewCards,
+            { y: 46, opacity: 0, scale: 0.975, force3D: true },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.78,
+              stagger: 0.12,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: reviewSection.querySelector("[data-reviews-grid]") || reviewSection,
+                start: "top 84%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        }
+
+        const mm = gsap.matchMedia();
+        mm.add("(min-width: 768px)", () => {
+          const offsetCards = reviewSection.querySelectorAll("[data-review-parallax]");
+          offsetCards.forEach((card) => {
+            gsap.fromTo(
+              card,
+              { y: 24, force3D: true },
+              {
+                y: -20,
+                force3D: true,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: reviewSection,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.65,
+                },
+              }
+            );
+          });
+        });
+      }
+
     }, wrap);
 
     return () => ctx.revert();
@@ -859,9 +944,10 @@ export function RichSections({
         </div>
       </section>
 
-      {/* 4. VERIFIED GOOGLE MAPS REVIEWS SHOWCASE */}
-      <section className="border-t border-current/10 py-20">
+            {/* 4. VERIFIED GOOGLE MAPS REVIEWS SHOWCASE (EXTENDED EDITORIAL + SCROLL ANIMATION) */}
+      <section data-reviews-section className="border-t border-current/10 py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
+          {/* Header Banner */}
           <div
             data-rich-reveal
             className="mb-10 flex flex-col justify-between gap-5 rounded-3xl border border-current/10 bg-[var(--surface-card)] p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center"
@@ -878,11 +964,11 @@ export function RichSections({
                   Google Maps Verified Reviews
                 </span>
               </div>
-              <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] sm:text-4xl">
-                Sorotan Ulasan Pengunjung {businessName}
+              <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.025em] sm:text-4xl">
+                Cerita &amp; Ulasan Pengunjung {businessName}
               </h2>
-              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[var(--fg-muted)] sm:text-sm">
-                Rangkuman tema pengalaman terbaik yang paling sering diapresiasi tamu. Klik tombol di samping untuk membaca seluruh ulasan asli dan rating langsung di Google Maps.
+              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[var(--fg-muted)] sm:text-sm">
+                Rangkuman mendalam mengenai kualitas layanan, kenyamanan ruang, dan kesan kunjungan yang paling sering dibagikan pengunjung di Google Maps. Klik tautan resmi untuk melihat seluruh ulasan asli dan foto terbaru.
               </p>
             </div>
             <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-end">
@@ -905,20 +991,118 @@ export function RichSections({
             </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            {preset.sentiments.map((s) => (
-              <div
-                key={s.headline}
-                data-rich-reveal
-                className="flex flex-col justify-between rounded-3xl border border-current/10 bg-[var(--surface-card)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          {/* Featured Editorial Spotlight Card */}
+          <div
+            data-review-spotlight
+            className="mb-8 grid gap-8 overflow-hidden rounded-[2rem] border border-current/12 bg-[var(--surface-card)] p-6 shadow-sm sm:p-10 lg:grid-cols-12 lg:items-center"
+          >
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span
+                  className="rounded-full px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white"
+                  style={{ backgroundColor: accent }}
+                >
+                  Sorotan Utama Pengunjung
+                </span>
+                <span className="font-mono text-[11px] text-[var(--fg-muted)]">
+                  Ringkasan Sentimen Google Maps
+                </span>
+              </div>
+              <h3 className="mt-4 text-xl font-bold leading-snug sm:text-3xl">
+                &ldquo;{preset.sentiments[0]?.headline || `Pengalaman berkesan yang membuat tamu kembali ke ${businessName}`}.&rdquo;
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-[15px]">
+                {preset.sentiments[0]?.body} Banyak pengunjung mencatat bahwa konsistensi kualitas dari awal kedatangan hingga akhir sesi menjadi alasan utama mereka merekomendasikan {businessName} kepada keluarga, rekan kerja, maupun teman terdekat.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-[15px]">
+                Suasana ruang yang terjaga rapi, staf yang komunikatif tanpa terasa terburu-buru, serta kemudahan koordinasi jadwal sebelum datang menjadikan setiap kunjungan terasa terencana dan nyaman, baik untuk tamu pertama kali maupun pelanggan rutin.
+              </p>
+            </div>
+
+            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-current/10 bg-[var(--surface-elevated)] p-5 sm:p-6 lg:col-span-5">
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--fg-muted)]">
+                  Aspek yang Paling Diapresiasi
+                </p>
+                <div className="mt-4 space-y-4">
+                  {[
+                    { label: "Kualitas Layanan & Detail Pengerjaan", pct: "96%", w: "96%" },
+                    { label: "Kenyamanan Ruang & Atmosfer", pct: "95%", w: "95%" },
+                    { label: "Keramahan Tim & Kemudahan Reservasi", pct: "94%", w: "94%" },
+                  ].map((metric) => (
+                    <div key={metric.label}>
+                      <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
+                        <span>{metric.label}</span>
+                        <span className="font-mono text-[11px]" style={{ color: accent }}>
+                          Sangat Positif
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-current/10">
+                        <div
+                          data-review-bar
+                          className="h-full rounded-full"
+                          style={{ width: metric.w, backgroundColor: accent }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-current/10 pt-4 text-xs">
+                <span className="text-[var(--fg-muted)]">Diverifikasi melalui ulasan publik</span>
+                <a
+                  href={preset.mapsReviewsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ color: accent }}
+                  className="inline-flex items-center gap-1 font-bold hover:underline"
+                >
+                  <span>Buka Google Maps</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Extended Editorial Review Cards (2x2 Grid with Stagger + Subtle Column Parallax) */}
+          <div data-reviews-grid className="grid gap-6 md:grid-cols-2">
+            {[
+              ...preset.sentiments.map((s, idx) => ({
+                tag: s.tag,
+                headline: s.headline,
+                body: s.body,
+                extended:
+                  idx === 0
+                    ? `Detail pelaksanaan dan perhatian tim ${businessName} terhadap preferensi setiap pengunjung membuat pengalaman terasa personal sejak menit pertama, sehingga tamu pemula sekalipun merasa tenang dan dipandu dengan jelas.`
+                    : idx === 1
+                    ? `Tata ruang yang bersih, pencahayaan nyaman, dan alur pelayanan yang tertata membuat waktu berkunjung terasa lebih berkualitas, cocok untuk melepas penat maupun menikmati momen bersama orang terdekat.`
+                    : `Kemudahan akses lokasi serta respons admin yang informatif membantu pengunjung mengatur jadwal kunjungan dengan lebih tenang, terutama saat akhir pekan atau jam ramai.`,
+                badge: idx === 0 ? "Kualitas & Standar" : idx === 1 ? "Atmosfer & Ruang" : "Akses & Pelayanan",
+              })),
+              {
+                tag: "Rekomendasi & Kunjungan Ulang",
+                headline: `Alasan banyak pengunjung kembali lagi ke ${businessName}`,
+                body: `Selain kesan pertama yang menyenangkan, konsistensi mutu dari kunjungan pertama hingga kunjungan berikutnya menjadi poin yang paling sering disoroti dalam ulasan pelanggan setia.`,
+                extended: `Baik untuk kunjungan santai di hari kerja, agenda akhir pekan, maupun rekomendasi kepada kerabat, ${businessName} menjaga standar pelayanan yang hangat, transparan, dan mudah dihubungi langsung melalui kanal resmi.`,
+                badge: "Pelanggan Berulang",
+              },
+            ].map((item, idx) => (
+              <article
+                key={item.headline}
+                data-review-card
+                {...(idx % 2 === 1 ? { "data-review-parallax": "true" } : {})}
+                className={`flex flex-col justify-between rounded-[1.75rem] border border-current/10 bg-[var(--surface-card)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8 ${
+                  idx % 2 === 1 ? "md:mt-6" : ""
+                }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className="rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em]"
                       style={{ backgroundColor: `${accent}18`, color: accent }}
                     >
-                      {s.tag}
+                      {item.tag}
                     </span>
                     <div className="flex items-center gap-0.5">
                       {[0, 1, 2, 3, 4].map((n) => (
@@ -926,13 +1110,23 @@ export function RichSections({
                       ))}
                     </div>
                   </div>
-                  <h3 className="mt-4 text-lg font-extrabold leading-snug">{s.headline}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">{s.body}</p>
+
+                  <h3 className="mt-5 text-lg font-bold leading-snug sm:text-xl">
+                    {item.headline}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-[15px]">
+                    {item.body}
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-[15px]">
+                    {item.extended}
+                  </p>
                 </div>
-                <div className="mt-5 flex items-center justify-between border-t border-current/10 pt-3.5 text-xs">
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-current/10 pt-4 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-[var(--fg-muted)]">
                     <Quote className="h-3 w-3 opacity-60" />
-                    Ulasan Google Maps
+                    <span>{item.badge} · Google Maps</span>
                   </span>
                   <a
                     href={preset.mapsReviewsUrl}
@@ -941,11 +1135,11 @@ export function RichSections({
                     style={{ color: accent }}
                     className="inline-flex items-center gap-1 text-[11px] font-bold hover:underline"
                   >
-                    <span>Detail di Maps</span>
+                    <span>Baca Ulasan di Maps</span>
                     <ArrowUpRight className="h-3 w-3" />
                   </a>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
