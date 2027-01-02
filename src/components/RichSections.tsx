@@ -859,34 +859,50 @@ export function RichSections({
         </div>
       </section>
 
-      {/* 4. VERIFIED CUSTOMER SENTIMENT & GOOGLE REVIEWS WALL */}
+      {/* 4. VERIFIED GOOGLE MAPS REVIEWS SHOWCASE */}
       <section className="border-t border-current/10 py-20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
           <div
             data-rich-reveal
-            className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end"
+            className="mb-10 flex flex-col justify-between gap-5 rounded-3xl border border-current/10 bg-[var(--surface-card)] p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center"
           >
             <div>
-              <p
-                className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em]"
-                style={{ color: accent }}
-              >
-                Verified Google Sentiment
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
-                Mengapa Pelanggan Memilih {businessName}
+              <div className="inline-flex items-center gap-2 rounded-full border border-current/12 bg-[var(--surface-elevated)] px-3.5 py-1.5">
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                </svg>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
+                  Google Maps Verified Reviews
+                </span>
+              </div>
+              <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] sm:text-4xl">
+                Sorotan Ulasan Pengunjung {businessName}
               </h2>
+              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[var(--fg-muted)] sm:text-sm">
+                Rangkuman tema pengalaman terbaik yang paling sering diapresiasi tamu. Klik tombol di samping untuk membaca seluruh ulasan asli dan rating langsung di Google Maps.
+              </p>
             </div>
-            <a
-              href={preset.mapsReviewsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex w-fit items-center gap-1.5 rounded-full border border-current/20 bg-[var(--surface-card)] px-4 py-2 text-xs font-bold transition-colors hover:border-current/45"
-            >
-              <Star className="h-3.5 w-3.5 fill-current" style={{ color: accent }} />
-              <span>Lihat Ulasan Asli di Google Maps</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-end">
+              <div className="flex items-center gap-1.5">
+                {[0, 1, 2, 3, 4].map((n) => (
+                  <Star key={n} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                ))}
+                <span className="ml-1 font-mono text-xs font-bold">Google Maps</span>
+              </div>
+              <a
+                href={preset.mapsReviewsUrl}
+                target="_blank"
+                rel="noreferrer"
+                style={{ backgroundColor: accent }}
+                className="inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-white shadow-md transition-transform hover:scale-[1.03]"
+              >
+                <span>Lihat Detail Ulasan di Google Maps</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
@@ -897,23 +913,37 @@ export function RichSections({
                 className="flex flex-col justify-between rounded-3xl border border-current/10 bg-[var(--surface-card)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span
                       className="rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em]"
                       style={{ backgroundColor: `${accent}18`, color: accent }}
                     >
                       {s.tag}
                     </span>
-                    <Quote className="h-4 w-4 opacity-30" />
+                    <div className="flex items-center gap-0.5">
+                      {[0, 1, 2, 3, 4].map((n) => (
+                        <Star key={n} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
                   </div>
-                  <h3 className="mt-4 text-lg font-extrabold">{s.headline}</h3>
+                  <h3 className="mt-4 text-lg font-extrabold leading-snug">{s.headline}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">{s.body}</p>
                 </div>
-                <div className="mt-5 flex items-center gap-1 border-t border-current/10 pt-3 text-xs font-semibold text-[var(--fg-muted)]">
-                  {[0, 1, 2, 3, 4].map((n) => (
-                    <Star key={n} className="h-3 w-3 fill-current" style={{ color: accent }} />
-                  ))}
-                  <span className="ml-1.5 font-mono text-[10px] uppercase">Ringkasan Ulasan Lokal</span>
+                <div className="mt-5 flex items-center justify-between border-t border-current/10 pt-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-[var(--fg-muted)]">
+                    <Quote className="h-3 w-3 opacity-60" />
+                    Ulasan Google Maps
+                  </span>
+                  <a
+                    href={preset.mapsReviewsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: accent }}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold hover:underline"
+                  >
+                    <span>Detail di Maps</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
                 </div>
               </div>
             ))}

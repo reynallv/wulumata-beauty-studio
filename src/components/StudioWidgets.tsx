@@ -833,6 +833,26 @@ export function SwitchModePill({
   );
 }
 
+function LangFlag({ lang }: { lang: Lang }) {
+  if (lang === "id") {
+    return (
+      <svg viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] border border-black/15 shadow-2xs" aria-hidden="true">
+        <rect width="24" height="8" fill="#CE1126" />
+        <rect y="8" width="24" height="8" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] border border-black/15 shadow-2xs" aria-hidden="true">
+      <rect width="24" height="16" fill="#012169" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" strokeWidth="3" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" strokeWidth="1.5" />
+      <path d="M12 0V16M0 8H24" stroke="#FFFFFF" strokeWidth="5" />
+      <path d="M12 0V16M0 8H24" stroke="#C8102E" strokeWidth="3" />
+    </svg>
+  );
+}
+
 /** Compact Unified Glass Capsule for Dark Mode + ID/EN controls */
 export function UtilityControls({
   dark,
@@ -851,9 +871,9 @@ export function UtilityControls({
         type="button"
         onClick={onToggleLang}
         aria-label="Switch language ID/EN"
-        className="inline-flex h-7 items-center gap-1 rounded-full px-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--fg-main)] transition-all hover:bg-current/8 cursor-pointer"
+        className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--fg-main)] transition-all hover:bg-current/8 cursor-pointer"
       >
-        <Globe className="h-3 w-3 opacity-80" />
+        <LangFlag lang={lang} />
         <span>{lang.toUpperCase()}</span>
       </button>
       <span className="h-3.5 w-px bg-current/15" aria-hidden="true" />

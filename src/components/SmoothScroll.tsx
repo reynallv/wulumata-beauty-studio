@@ -7,6 +7,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     registerGsap();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const lenis = new Lenis({
       lerp: 0.1,
       smoothWheel: window.matchMedia("(min-width: 1025px)").matches,
@@ -23,16 +26,24 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener("lenis-scroll-to", onLenisScrollTo);
 
+    let lastWidth = window.innerWidth;
     let timer: ReturnType<typeof setTimeout> | null = null;
-    const ro = new ResizeObserver(() => {
+    const onResize = () => {
+      const nextWidth = window.innerWidth;
+      if (Math.abs(nextWidth - lastWidth) < 2) return;
+      lastWidth = nextWidth;
       if (timer) clearTimeout(timer);
-      timer = setTimeout(() => ScrollTrigger.refresh(), 120);
-    });
-    ro.observe(document.documentElement);
+      timer = setTimeout(() => ScrollTrigger.refresh(), 160);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+
+    const initTimer = setTimeout(() => ScrollTrigger.refresh(), 300);
+
     return () => {
+      clearTimeout(initTimer);
       window.removeEventListener("lenis-scroll-to", onLenisScrollTo);
+      window.removeEventListener("resize", onResize);
       if (timer) clearTimeout(timer);
-      ro.disconnect();
       gsap.ticker.remove(tick);
       lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
