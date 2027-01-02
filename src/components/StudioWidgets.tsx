@@ -833,7 +833,7 @@ export function SwitchModePill({
   );
 }
 
-/** Compact Dark Mode + ID/EN controls */
+/** Compact Unified Glass Capsule for Dark Mode + ID/EN controls */
 export function UtilityControls({
   dark,
   onToggleDark,
@@ -846,21 +846,22 @@ export function UtilityControls({
   onToggleLang: () => void;
 }) {
   return (
-    <div className="inline-flex items-center gap-1.5">
+    <div className="inline-flex items-center rounded-full border border-current/15 bg-[var(--surface-elevated)]/85 p-0.5 backdrop-blur-md">
       <button
         type="button"
         onClick={onToggleLang}
         aria-label="Switch language ID/EN"
-        className="inline-flex h-8 items-center gap-1 rounded-full border border-current/15 bg-[var(--surface-elevated)] px-2.5 font-mono text-[10px] font-semibold uppercase text-[var(--fg-main)] transition-all hover:border-current/40 cursor-pointer"
+        className="inline-flex h-7 items-center gap-1 rounded-full px-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--fg-main)] transition-all hover:bg-current/8 cursor-pointer"
       >
-        <Globe className="h-3 w-3" />
+        <Globe className="h-3 w-3 opacity-80" />
         <span>{lang.toUpperCase()}</span>
       </button>
+      <span className="h-3.5 w-px bg-current/15" aria-hidden="true" />
       <button
         type="button"
         onClick={onToggleDark}
         aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-current/15 bg-[var(--surface-elevated)] text-[var(--fg-main)] transition-all hover:border-current/40 cursor-pointer"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--fg-main)] transition-all hover:bg-current/8 cursor-pointer"
       >
         {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
       </button>
@@ -868,10 +869,9 @@ export function UtilityControls({
   );
 }
 
-/** Modern Floating Glass Pill Navbar */
+/** Modern Architectural Floating Dock Navbar */
 export function ModernNavbar({
   brandName,
-  locationBadge,
   accent,
   modes,
   activeModeId,
@@ -887,13 +887,52 @@ export function ModernNavbar({
   progressRef,
 }: ModernNavbarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setScrollPct(Math.min(100, Math.max(0, (y / max) * 100)));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const jumpTo = (target: string) => {
+    setMobileMenuOpen(false);
+    if (target === "top") {
+      window.dispatchEvent(new CustomEvent("lenis-scroll-to", { detail: 0 }));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const candidates =
+      target === "menu"
+        ? ["#menu", "#layanan", "#services"]
+        : target === "faq"
+        ? ["#faq", "#panduan"]
+        : ["#lokasi", "#location", "#maps", "#footer"];
+    for (const sel of candidates) {
+      const el = document.querySelector(sel);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 92;
+        window.dispatchEvent(new CustomEvent("lenis-scroll-to", { detail: y }));
+        window.scrollTo({ top: y, behavior: "smooth" });
+        return;
+      }
+    }
+    if (target === "lokasi") {
+      const footer = document.querySelector("footer");
+      if (footer) {
+        const y = footer.getBoundingClientRect().top + window.scrollY - 92;
+        window.dispatchEvent(new CustomEvent("lenis-scroll-to", { detail: y }));
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }
+  };
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
@@ -902,7 +941,7 @@ export function ModernNavbar({
         href="https://codegoritma.id"
         target="_blank"
         rel="noreferrer"
-        className="pointer-events-auto group flex w-full items-center justify-center gap-2 border-b border-white/10 bg-[#0D0C11]/92 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur-md transition-colors hover:bg-[#15131C]"
+        className="pointer-events-auto group flex w-full items-center justify-center gap-2 border-b border-white/10 bg-[#0B0A10]/94 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur-md transition-colors hover:bg-[#14121C]"
       >
         <span
           className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full"
@@ -928,113 +967,212 @@ export function ModernNavbar({
 
       <div className="px-3 pt-2 sm:px-6 sm:pt-2.5">
         <div
-          className={`pointer-events-auto relative mx-auto max-w-[1400px] overflow-hidden rounded-full border transition-all duration-300 ${
+          style={{
+            boxShadow: scrolled
+              ? "inset 0 1px 0 rgba(255,255,255,0.22), 0 18px 44px -16px rgba(0,0,0,0.32)"
+              : "inset 0 1px 0 rgba(255,255,255,0.18), 0 10px 28px -14px rgba(0,0,0,0.16)",
+          }}
+          className={`pointer-events-auto relative mx-auto overflow-hidden rounded-[26px] border transition-all duration-500 ${
             scrolled
-              ? "border-current/15 bg-[var(--surface-card)]/92 shadow-[0_14px_38px_-14px_rgba(0,0,0,0.28)] backdrop-blur-xl"
-              : "border-current/12 bg-[var(--surface-card)]/80 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.14)] backdrop-blur-lg"
+              ? "max-w-[1260px] border-current/16 bg-[var(--surface-card)]/92 backdrop-blur-2xl"
+              : "max-w-[1420px] border-current/12 bg-[var(--surface-card)]/82 backdrop-blur-xl"
           }`}
         >
-        <div className="flex h-14 items-center justify-between gap-2 px-3.5 sm:h-16 sm:px-5">
-          {/* Clean Typographic Brand Wordmark (no placeholder logo or sub-label) */}
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              window.dispatchEvent(new CustomEvent("lenis-scroll-to", { detail: 0 }));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className="text-lg font-extrabold leading-none tracking-[-0.045em] text-[var(--fg-main)] transition-opacity hover:opacity-80 sm:text-xl"
-          >
-            {brandName}
-          </a>
+          <div className="flex h-14 items-center justify-between gap-2 px-4 sm:h-[62px] sm:px-6">
+            {/* Clean Typographic Brand Wordmark + Live Status Accent Dot */}
+            <a
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                jumpTo("top");
+              }}
+              className="group inline-flex shrink-0 items-center gap-2 text-lg font-extrabold leading-none tracking-[-0.045em] text-[var(--fg-main)] transition-opacity hover:opacity-80 sm:text-xl"
+            >
+              <span
+                className="h-2 w-2 rounded-full transition-transform duration-300 group-hover:scale-125"
+                style={{ backgroundColor: accent, boxShadow: `0 0 10px ${accent}88` }}
+              />
+              <span>{brandName}</span>
+            </a>
 
-          {/* Desktop Segmented Mode Switcher */}
-          <nav
-            aria-label="Pilih mode layanan"
-            className="hidden items-center gap-1 rounded-full border border-current/10 bg-[var(--surface-elevated)]/90 p-1 lg:flex"
-          >
-            {modes.map((m) => {
-              const isActive = m.id === activeModeId;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => onSelectMode(m.id)}
-                  style={
-                    isActive
-                      ? { backgroundColor: m.accent, color: "#FFFFFF" }
-                      : undefined
-                  }
-                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "shadow-md scale-[1.02]"
-                      : "text-[var(--fg-muted)] hover:text-[var(--fg-main)]"
-                  }`}
-                >
-                  {!isActive && (
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: m.accent }}
-                    />
-                  )}
-                  <span>{m.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Mobile Switch Mode Pill */}
-          <div className="lg:hidden">
-            <SwitchModePill
-              accent={accent}
-              label="Switch mode"
-              onClick={onOpenMobileSheet}
-            />
-          </div>
-
-          {/* Right Controls & CTA */}
-          <div className="flex items-center gap-2">
-            <UtilityControls
-              dark={dark}
-              onToggleDark={onToggleDark}
-              lang={lang}
-              onToggleLang={onToggleLang}
-            />
-            {ctaHref ? (
-              <a
-                href={ctaHref}
-                target="_blank"
-                rel="noreferrer"
-                style={{ backgroundColor: accent }}
-                className="group hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white shadow-md transition-all hover:brightness-110 sm:inline-flex"
+            {/* Desktop Elevated Mode Dock + Quick Section Jump */}
+            <div className="hidden items-center gap-2 lg:flex">
+              <nav
+                aria-label="Pilih mode layanan"
+                className="flex items-center gap-1 rounded-full border border-current/10 bg-[var(--surface-elevated)]/90 p-1"
               >
-                <span>{ctaLabel}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            ) : (
+                {modes.map((m) => {
+                  const isActive = m.id === activeModeId;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => onSelectMode(m.id)}
+                      style={
+                        isActive
+                          ? {
+                              backgroundColor: m.accent,
+                              color: "#FFFFFF",
+                              boxShadow: `0 6px 18px -6px ${m.accent}aa`,
+                            }
+                          : undefined
+                      }
+                      className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? "scale-[1.02]"
+                          : "text-[var(--fg-muted)] hover:bg-current/5 hover:text-[var(--fg-main)]"
+                      }`}
+                    >
+                      {!isActive && (
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: m.accent }}
+                        />
+                      )}
+                      <span>{m.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <div className="hidden items-center gap-0.5 pl-1 xl:flex">
+                {[
+                  { id: "menu", label: lang === "id" ? "Layanan" : "Menu" },
+                  { id: "faq", label: "FAQ" },
+                  { id: "lokasi", label: lang === "id" ? "Lokasi" : "Location" },
+                ].map((link) => (
+                  <button
+                    key={link.id}
+                    type="button"
+                    onClick={() => jumpTo(link.id)}
+                    className="rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--fg-muted)] transition-colors hover:bg-current/6 hover:text-[var(--fg-main)] cursor-pointer"
+                  >
+                    {link.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Mobile / Tablet Switch Mode Pill */}
+            <div className="lg:hidden">
+              <SwitchModePill
+                accent={accent}
+                label="Switch mode"
+                onClick={onOpenMobileSheet}
+              />
+            </div>
+
+            {/* Right Controls, Magnetic CTA & Mobile Quick Drawer Button */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <UtilityControls
+                dark={dark}
+                onToggleDark={onToggleDark}
+                lang={lang}
+                onToggleLang={onToggleLang}
+              />
+
+              {ctaHref ? (
+                <a
+                  href={ctaHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    backgroundColor: accent,
+                    boxShadow: `0 8px 22px -8px ${accent}bb`,
+                  }}
+                  className="group hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white transition-all hover:scale-[1.02] hover:brightness-110 sm:inline-flex"
+                >
+                  <span>{ctaLabel}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onCtaClick}
+                  style={{
+                    backgroundColor: accent,
+                    boxShadow: `0 8px 22px -8px ${accent}bb`,
+                  }}
+                  className="group hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white transition-all hover:scale-[1.02] hover:brightness-110 sm:inline-flex cursor-pointer"
+                >
+                  <span>{ctaLabel}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              )}
+
               <button
                 type="button"
-                onClick={onCtaClick}
-                style={{ backgroundColor: accent }}
-                className="group hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white shadow-md transition-all hover:brightness-110 sm:inline-flex cursor-pointer"
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                aria-label="Toggle quick navigation"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-current/15 bg-[var(--surface-elevated)]/85 text-[var(--fg-main)] transition-colors hover:bg-current/10 xl:hidden cursor-pointer"
               >
-                <span>{ctaLabel}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                {mobileMenuOpen ? <X className="h-4 w-4" /> : <Sparkles className="h-3.5 w-3.5" />}
               </button>
-            )}
+            </div>
           </div>
-        </div>
 
-        {/* Hairline Glowing Scroll Progress inside Floating Pill */}
-        {progressRef && (
+          {/* Sleek Expandable Quick-Nav Drawer (Mobile & Tablet) */}
+          {mobileMenuOpen && (
+            <div className="border-t border-current/10 bg-[var(--surface-card)]/96 px-4 py-3.5 backdrop-blur-2xl xl:hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { id: "top", label: lang === "id" ? "Beranda" : "Home" },
+                    { id: "menu", label: lang === "id" ? "Menu & Layanan" : "Services" },
+                    { id: "faq", label: "FAQ" },
+                    { id: "lokasi", label: lang === "id" ? "Lokasi & Maps" : "Location" },
+                  ].map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => jumpTo(item.id)}
+                      className="rounded-full border border-current/12 bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--fg-main)] transition-colors hover:border-current/30 cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+                {ctaHref ? (
+                  <a
+                    href={ctaHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{ backgroundColor: accent }}
+                    className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-white sm:hidden"
+                  >
+                    <span>{ctaLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onCtaClick?.();
+                    }}
+                    style={{ backgroundColor: accent }}
+                    className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-white sm:hidden cursor-pointer"
+                  >
+                    <span>{ctaLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Hairline Glowing Scroll Progress inside Floating Dock */}
           <div className="h-[2px] w-full bg-current/8">
             <div
               ref={progressRef}
-              className="h-full w-0 transition-colors duration-500"
-              style={{ backgroundColor: accent }}
+              className="h-full transition-[width,background-color] duration-150"
+              style={{
+                width: progressRef ? undefined : `${scrollPct}%`,
+                backgroundColor: accent,
+              }}
             />
           </div>
-        )}
         </div>
       </div>
     </header>
